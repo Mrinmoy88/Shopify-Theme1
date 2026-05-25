@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Atelier Maison</title>
+<meta name="description" content="Get in touch with the Atelier Maison studio. We respond within two business days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-hero container">
+  <div class="eyebrow">Contact</div>
+  <h1>Say hello.</h1>
+  <p>Questions, special requests, or wholesale inquiries — we'd love to hear from you.</p>
+</section>
+
+<div class="container">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h4>Studio</h4>
+      <p>14 Redchurch Street<br>London E2 7DJ</p>
+      <h4>Email</h4>
+      <p>hello@ateliermaison.co</p>
+      <h4>Hours</h4>
+      <p>Monday – Friday, 10 – 6<br>Weekends by appointment</p>
+      <h4>Wholesale</h4>
+      <p>For retail & trade enquiries, write to <em>trade@ateliermaison.co</em></p>
+    </div>
+    <form onsubmit="submitContact(event)" style="background:#fff;padding:2rem;border-radius:var(--radius);border:1px solid var(--line)">
+      <div class="form-group"><label>Name</label><input type="text" required></div>
+      <div class="form-group"><label>Email</label><input type="email" required></div>
+      <div class="form-group"><label>Subject</label><input type="text" required></div>
+      <div class="form-group"><label>Message</label><textarea rows="5" required></textarea></div>
+      <button class="btn btn-primary btn-block">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<div id="site-drawers"></div>
+
+<script src="js/main.js"></script>
+<script src="partials.js"></script>
+<script>
+  function submitContact(e){e.preventDefault();alert("Thanks for your message — we'll be in touch within two business days.");e.target.reset()}
+</script>
+</body>
+</html>

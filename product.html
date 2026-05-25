@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Atelier Maison — Luxury Collection</title>
+
+<meta name="description" content="Luxury fashion accessories crafted with timeless elegance.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+
+    <button class="icon-btn menu-toggle" onclick="toggleNav()" aria-label="Menu">
+      ☰
+    </button>
+
+    <a href="index.html" class="logo">
+      ATELIER MAISON
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+
+      <a href="account.html" class="icon-btn" aria-label="Account">
+        👤
+      </a>
+
+      <button class="icon-btn" onclick="openCart()" aria-label="Cart">
+        👜
+        <span class="cart-count">0</span>
+      </button>
+
+    </div>
+
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    Home / Shop / Luxury Watch
+  </div>
+
+  <div class="product-detail">
+
+    <!-- GALLERY -->
+    <div class="gallery">
+
+      <div class="main-img" id="main-img" onclick="openLightbox()">
+
+        <img id="main-img-el"
+        src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop"
+        alt="Luxury Watch">
+
+      </div>
+
+      <div class="thumbs">
+
+        <button class="active"
+        onclick="setImg(this,'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop')">
+
+          <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=300&auto=format&fit=crop">
+
+        </button>
+
+        <button
+        onclick="setImg(this,'https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1200&auto=format&fit=crop')">
+
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=300&auto=format&fit=crop">
+
+        </button>
+
+        <button
+        onclick="setImg(this,'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop')">
+
+          <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=300&auto=format&fit=crop">
+
+        </button>
+
+      </div>
+
+      <p class="gallery-hint">
+        Click image to zoom · Hover for detail
+      </p>
+
+    </div>
+
+    <!-- PRODUCT INFO -->
+    <div class="info">
+
+      <div class="category-label">
+        Luxury Accessories
+      </div>
+
+      <h1>Luxury Swiss Watch</h1>
+
+      <div class="price">$2800</div>
+
+      <p class="desc">
+        Precision-crafted Swiss luxury watch featuring premium stainless steel,
+        sapphire crystal glass, and timeless minimalist elegance.
+      </p>
+
+      <!-- SIZE -->
+      <div class="option-group">
+
+        <label>Size</label>
+
+        <div class="options" id="sizes">
+          <button class="selected">38mm</button>
+          <button>40mm</button>
+          <button>42mm</button>
+        </div>
+
+      </div>
+
+      <!-- COLOR -->
+      <div class="option-group">
+
+        <label>Color</label>
+
+        <div class="options" id="colors">
+          <button class="selected">Silver</button>
+          <button>Gold</button>
+          <button>Black</button>
+        </div>
+
+      </div>
+
+      <!-- CUSTOM IMAGE -->
+      <div class="upload-box" onclick="document.getElementById('file-in').click()">
+
+        <div id="upload-content">
+
+          <div class="upload-emoji">
+            📷
+          </div>
+
+          <div class="upload-title">
+            Upload custom engraving image
+          </div>
+
+          <div class="upload-subtitle">
+            PNG, JPG up to 5MB
+          </div>
+
+        </div>
+
+      </div>
+
+      <input type="file" id="file-in" accept="image/*" hidden>
+
+      <!-- QUANTITY -->
+      <div class="option-group">
+
+        <label>Quantity</label>
+
+        <div class="qty">
+          <button onclick="changeQty(-1)">−</button>
+          <span id="qty">1</span>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="cta-row">
+
+        <button class="btn btn-primary" id="cart-btn">
+          Add to Cart — $2800
+        </button>
+
+        <button class="btn btn-outline">
+          Buy Now
+        </button>
+
+      </div>
+
+      <!-- FEATURES -->
+      <div class="features">
+
+        ✓ Complimentary worldwide shipping <br>
+        ✓ 30-day returns <br>
+        ✓ Swiss crafted luxury
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="section">
+
+    <div class="section-head">
+      <h2>You may also like</h2>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- PRODUCT -->
+      <a href="#" class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop">
+
+        <div class="content">
+          <div class="title">Luxury Sunglasses</div>
+          <div class="price">$420</div>
+        </div>
+
+      </a>
+
+      <!-- PRODUCT -->
+      <a href="#" class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop">
+
+        <div class="content">
+          <div class="title">Designer Coat</div>
+          <div class="price">$980</div>
+        </div>
+
+      </a>
+
+      <!-- PRODUCT -->
+      <a href="#" class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop">
+
+        <div class="content">
+          <div class="title">Premium Perfume</div>
+          <div class="price">$310</div>
+        </div>
+
+      </a>
+
+      <!-- PRODUCT -->
+      <a href="#" class="product-card">
+
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=800&auto=format&fit=crop">
+
+        <div class="content">
+          <div class="title">Swiss Chronograph</div>
+          <div class="price">$4100</div>
+        </div>
+
+      </a>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="foot-grid">
+
+      <div>
+        <div class="footer-logo">
+          ATELIER MAISON
+        </div>
+
+        <p class="footer-desc">
+          Considered luxury accessories crafted with timeless sophistication.
+        </p>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+
+        <ul class="footer-links">
+          <li><a href="#">Watches</a></li>
+          <li><a href="#">Bags</a></li>
+          <li><a href="#">Fragrances</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>About</h4>
+
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Journal</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Help</h4>
+
+        <ul class="footer-links">
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 Atelier Maison. All rights reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+
+  <div class="lb-controls">
+
+    <button onclick="zoomLB(-0.25)">−</button>
+    <button onclick="zoomLB(0)">⟳</button>
+    <button onclick="zoomLB(0.25)">+</button>
+    <button onclick="closeLB()">✕</button>
+
+  </div>
+
+  <div class="lb-stage">
+    <img id="lightbox-img" src="">
+  </div>
+
+</div>
+
+<script>
+
+let qty = 1;
+let currentPrice = 2800;
+let lbZoom = 1;
+
+const mainImg = document.getElementById("main-img-el");
+
+function setImg(btn,src){
+
+  mainImg.src = src;
+
+  document.getElementById("lightbox-img").src = src;
+
+  document.querySelectorAll(".thumbs button")
+    .forEach(b=>b.classList.remove("active"));
+
+  btn.classList.add("active");
+}
+
+document.querySelectorAll("#sizes button, #colors button")
+.forEach(btn=>{
+
+  btn.addEventListener("click",()=>{
+
+    const parent = btn.parentElement;
+
+    parent.querySelectorAll("button")
+      .forEach(b=>b.classList.remove("selected"));
+
+    btn.classList.add("selected");
+  });
+});
+
+function changeQty(val){
+
+  qty = Math.max(1, qty + val);
+
+  document.getElementById("qty").textContent = qty;
+
+  document.getElementById("cart-btn").innerHTML =
+    `Add to Cart — $${qty * currentPrice}`;
+}
+
+document.getElementById("file-in")
+.addEventListener("change",function(e){
+
+  const file = e.target.files[0];
+
+  if(!file) return;
+
+  if(file.size > 5 * 1024 * 1024){
+    alert("File must be under 5MB");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(ev){
+
+    document.getElementById("upload-content").innerHTML = `
+      <div class="upload-preview">
+
+        <img src="${ev.target.result}" width="80">
+
+        <div>
+          <div class="upload-label">
+            Custom image uploaded
+          </div>
+
+          <div class="upload-note">
+            Your engraving image is ready
+          </div>
+        </div>
+
+        <button class="remove" onclick="removeUpload(event)">
+          Remove
+        </button>
+
+      </div>
+    `;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+function removeUpload(e){
+
+  e.stopPropagation();
+
+  document.getElementById("upload-content").innerHTML = `
+    <div class="upload-emoji">📷</div>
+
+    <div class="upload-title">
+      Upload custom engraving image
+    </div>
+
+    <div class="upload-subtitle">
+      PNG, JPG up to 5MB
+    </div>
+  `;
+}
+
+function openLightbox(){
+
+  document.getElementById("lightbox")
+    .classList.add("open");
+
+  document.getElementById("lightbox-img").src =
+    mainImg.src;
+
+  lbZoom = 1;
+
+  applyLB();
+}
+
+function closeLB(){
+
+  document.getElementById("lightbox")
+    .classList.remove("open");
+}
+
+function zoomLB(v){
+
+  lbZoom = v === 0
+    ? 1
+    : Math.max(1, Math.min(4, lbZoom + v));
+
+  applyLB();
+}
+
+function applyLB(){
+
+  const img = document.getElementById("lightbox-img");
+
+  img.style.transform = `scale(${lbZoom})`;
+}
+
+document.addEventListener("wheel",e=>{
+
+  const lb = document.getElementById("lightbox");
+
+  if(!lb.classList.contains("open")) return;
+
+  e.preventDefault();
+
+  zoomLB(e.deltaY < 0 ? 0.15 : -0.15);
+
+},{ passive:false });
+
+document.addEventListener("keydown",e=>{
+
+  if(!document.getElementById("lightbox")
+  .classList.contains("open")) return;
+
+  if(e.key === "Escape") closeLB();
+
+  if(e.key === "+" || e.key === "=")
+    zoomLB(0.25);
+
+  if(e.key === "-")
+    zoomLB(-0.25);
+});
+
+document.addEventListener("mousemove",e=>{
+
+  const wrap = document.getElementById("main-img");
+
+  const rect = wrap.getBoundingClientRect();
+
+  if(
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom
+  ){
+    mainImg.style.transform = "";
+    return;
+  }
+
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+  mainImg.style.transformOrigin = `${x}% ${y}%`;
+
+  mainImg.style.transform = "scale(1.8)";
+});
+
+function toggleNav(){
+  document.querySelector(".nav").classList.toggle("open");
+}
+
+function openCart(){
+  alert("Cart feature coming soon!");
+}
+
+</script>
+
+</body>
+</html>

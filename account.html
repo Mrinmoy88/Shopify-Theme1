@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account — Atelier Maison</title>
+<meta name="description" content="Sign in or create an account to manage orders, wishlists, and personalized custom uploads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="auth-wrap">
+  <div style="text-align:center;margin-bottom:2rem">
+    <h1 style="font-size:2.2rem">Welcome</h1>
+    <p style="color:var(--muted);margin-top:.5rem">Sign in to your account</p>
+  </div>
+
+  <div class="auth-tabs">
+    <button class="active" onclick="showTab('login',this)">Sign In</button>
+    <button onclick="showTab('register',this)">Register</button>
+  </div>
+
+  <form id="login" class="auth-form" onsubmit="submitAuth(event,'Signed in')">
+    <div class="form-group"><label>Email</label><input type="email" required></div>
+    <div class="form-group"><label>Password</label><input type="password" required></div>
+    <button class="btn btn-primary btn-block">Sign In</button>
+    <a href="#" onclick="showTab('forgot',null);return false" class="muted-link">Forgot password?</a>
+  </form>
+
+  <form id="register" class="auth-form" style="display:none" onsubmit="submitAuth(event,'Account created')">
+    <div class="form-group"><label>Full name</label><input type="text" required></div>
+    <div class="form-group"><label>Email</label><input type="email" required></div>
+    <div class="form-group"><label>Password</label><input type="password" required minlength="8"></div>
+    <button class="btn btn-primary btn-block">Create Account</button>
+    <p class="muted-link" style="font-size:.78rem">By creating an account you agree to our terms and privacy policy.</p>
+  </form>
+
+  <form id="forgot" class="auth-form" style="display:none" onsubmit="submitAuth(event,'Reset link sent')">
+    <h3 style="font-size:1.2rem;margin-bottom:1rem">Reset your password</h3>
+    <div class="form-group"><label>Email</label><input type="email" required></div>
+    <button class="btn btn-primary btn-block">Send Reset Link</button>
+    <a href="#" onclick="showTab('login',document.querySelectorAll('.auth-tabs button')[0]);return false" class="muted-link">Back to sign in</a>
+  </form>
+</div>
+
+<div id="site-footer"></div>
+<div id="site-drawers"></div>
+
+<script src="js/main.js"></script>
+<script src="partials.js"></script>
+<script>
+  function showTab(name,btn){
+    ["login","register","forgot"].forEach(n=>document.getElementById(n).style.display="none");
+    document.getElementById(name).style.display="block";
+    if(btn){document.querySelectorAll(".auth-tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active")}
+  }
+  function submitAuth(e,msg){e.preventDefault();alert(msg+"!\n\n(Connect to Shopify Customer API for live auth.)")}
+</script>
+</body>
+</html>

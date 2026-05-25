@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Maison — Considered Objects for the Modern Home</title>
+<meta name="description" content="Handcrafted home goods made in small batches by master artisans. Linen, stoneware, oak, and brass for the considered home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1920&auto=format&fit=crop" alt="Modern living room">
+  <div class="container hero-content">
+    <div class="eyebrow">Spring Collection 2026</div>
+    <h1>Objects that<br>quiet the room.</h1>
+    <p>Handcrafted homeware made by artisans who care about the small things. Discover our curated collection.</p>
+    <a href="shop.html" class="btn btn-primary" style="background:#fff;color:#1a1a1a">Shop the Collection</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Shop by Category</h2><p>Each piece selected for its honest materials and timeless form.</p></div>
+    <div class="cat-grid">
+      <a href="shop.html" class="cat-card"><img src="https://images.unsplash.com/photo-1567016526105-22da7c13161a?w=900" alt="Living"><div class="label">Living</div></a>
+      <a href="shop.html" class="cat-card"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900" alt="Kitchen"><div class="label">Kitchen</div></a>
+      <a href="shop.html" class="cat-card"><img src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=900" alt="Decor"><div class="label">Decor</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><h2>Featured</h2><p>New arrivals and favorites from the studio.</p></div>
+    <div class="product-grid" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:3rem"><a href="shop.html" class="btn btn-outline">View All Products</a></div>
+  </div>
+</section>
+
+<section class="section" style="background:#f1ede5">
+  <div class="container brand">
+    <img src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&w=1000&auto=format&fit=crop" alt="Artisan at work">
+    <div>
+      <div class="eyebrow" style="color:var(--accent)">Our Story</div>
+      <h2>Made slowly,<br>with intention.</h2>
+      <p>Atelier Maison began as a conversation between friends about what makes a house feel like home. Today we work with a small network of makers across Europe, producing in limited runs and with respect for the materials and the hands that shape them.</p>
+      <a href="about.html" class="btn btn-outline" style="margin-top:1rem">Read More</a>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="container">
+    <h2>Join the journal</h2>
+    <p>Field notes, new arrivals, and quiet inspiration. No noise.</p>
+    <form onsubmit="subscribe(event)">
+      <input type="email" placeholder="your@email.com" required>
+      <button class="btn btn-primary" style="background:#fff;color:#1a1a1a" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<div id="site-drawers"></div>
+
+<script src="js/main.js"></script>
+<script src="partials.js"></script>
+<script>
+  // Render featured products
+  document.getElementById("featured-grid").innerHTML = PRODUCTS.slice(0,4).map(p=>`
+    <a href="product.html?id=${p.handle}" class="product-card">
+      <div class="img-wrap"><img src="${p.image}" alt="${p.title}"></div>
+      <div class="title">${p.title}</div>
+      <div class="price">$${p.price}</div>
+    </a>`).join("");
+</script>
+</body>
+</html>
